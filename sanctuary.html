@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Sanctuary{% endblock %}
+{% block body_class %}page-sanctuary{% endblock %}
+
+{% block content %}
+<div class="page-header animate-in">
+    <p class="subtitle">Your Safe Space</p>
+    <h1>Sanctuary</h1>
+    <p>A judgment-free zone using Cognitive Behavioral Therapy techniques. Talk about what's on your mind.</p>
+</div>
+
+<div class="grid-2">
+    <!-- Chat Interface -->
+    <div class="glass-card animate-in animate-delay-1" style="padding:0; overflow:hidden; grid-column: 1 / -1;"
+        id="chat-card">
+        <div class="chat-container">
+            <div class="chat-messages" id="chat-messages">
+                <!-- Welcome message -->
+                <div class="chat-bubble assistant">
+                    <p>Welcome to the Sanctuary. 🕊️</p>
+                    <p style="margin-top:8px;">This is a safe, judgment-free space. Whatever you're feeling — stress,
+                        anxiety, frustration, or just need to vent — I'm here to listen and help you think through it.
+                    </p>
+                    <p style="margin-top:8px;">How are you doing right now?</p>
+                    <span class="chat-technique">CBT • Active Listening</span>
+                </div>
+
+                <!-- Typing indicator -->
+                <div class="typing-indicator" id="typing-indicator">
+                    <div class="typing-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" class="chat-input" id="chat-input" placeholder="Share what's on your mind..."
+                    autocomplete="off">
+                <button class="chat-send" id="chat-send" aria-label="Send message">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Emergency Heart Button -->
+<button class="emergency-btn" id="emergency-btn" aria-label="Emergency crisis resources">
+    ❤️
+</button>
+
+<!-- Crisis Resources Modal -->
+<div class="crisis-modal" id="crisis-modal">
+    <div class="crisis-modal-content">
+        <h2>❤️ You're Not Alone</h2>
+        <p>If you're in crisis or having thoughts of self-harm, please reach out to one of these resources immediately.
+            You matter.</p>
+
+        <div class="crisis-resource">
+            <div class="crisis-resource-name">🆘 National Suicide Prevention Lifeline</div>
+            <div class="crisis-resource-contact">Call or Text: <strong>988</strong> (24/7)</div>
+        </div>
+        <div class="crisis-resource">
+            <div class="crisis-resource-name">💬 Crisis Text Line</div>
+            <div class="crisis-resource-contact">Text <strong>HOME</strong> to <strong>741741</strong> (24/7)</div>
+        </div>
+        <div class="crisis-resource">
+            <div class="crisis-resource-name">📞 SAMHSA National Helpline</div>
+            <div class="crisis-resource-contact">Call: <strong>1-800-662-4357</strong> (24/7)</div>
+        </div>
+        <div class="crisis-resource">
+            <div class="crisis-resource-name">🏫 Campus Counseling</div>
+            <div class="crisis-resource-contact">Contact your university's counseling center</div>
+        </div>
+
+        <button class="crisis-close" id="crisis-close">I understand, close this</button>
+    </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/sanctuary.js') }}"></script>
+{% endblock %}

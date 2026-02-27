@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Pulse Dashboard{% endblock %}
+{% block body_class %}page-dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header animate-in">
+    <p class="subtitle">Your Empathy Hub</p>
+    <h1>Pulse Dashboard</h1>
+    <p>Real-time emotional and academic intelligence. We understand your context.</p>
+</div>
+
+<!-- Context-Aware Greeting -->
+<div class="greeting-card animate-in animate-delay-1" id="greeting-card">
+    <p class="greeting-text" id="greeting-text">Loading your personal greeting...</p>
+    <p class="greeting-suggestion" id="greeting-suggestion"></p>
+</div>
+
+<div class="grid-3 animate-in animate-delay-2">
+    <!-- Pulse Score -->
+    <div class="glass-card" id="pulse-card">
+        <div class="glass-card-header">
+            <h3 class="glass-card-title">💓 Pulse Score</h3>
+        </div>
+        <div class="pulse-gauge" id="pulse-gauge">
+            <div class="pulse-gauge-inner">
+                <span class="pulse-gauge-score" id="pulse-score-value">--</span>
+                <span class="pulse-gauge-label" id="pulse-level">Calculating...</span>
+            </div>
+        </div>
+        <div style="text-align:center; margin-top:16px;">
+            <span class="stress-badge" id="pulse-badge">Loading</span>
+        </div>
+        <p style="text-align:center; margin-top:12px; font-size:0.8rem; color:var(--text-muted);">
+            Active tasks: <span id="active-tasks-count">0</span> · Top stressor: <span id="top-stressor">—</span>
+        </p>
+    </div>
+
+    <!-- Stress Countdown -->
+    <div class="glass-card" id="countdown-card">
+        <div class="glass-card-header">
+            <h3 class="glass-card-title">⏳ Next Deadline</h3>
+        </div>
+        <p style="text-align:center; font-size:0.88rem; color:var(--text-secondary); margin-bottom:8px;"
+            id="countdown-name">No upcoming deadlines</p>
+        <div class="countdown" id="countdown-display">
+            <div class="countdown-unit">
+                <span class="countdown-value" id="cd-days">--</span>
+                <span class="countdown-label">Days</span>
+            </div>
+            <div class="countdown-unit">
+                <span class="countdown-value" id="cd-hours">--</span>
+                <span class="countdown-label">Hours</span>
+            </div>
+            <div class="countdown-unit">
+                <span class="countdown-value" id="cd-mins">--</span>
+                <span class="countdown-label">Min</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vibe Check -->
+    <div class="glass-card" id="vibe-card">
+        <div class="glass-card-header">
+            <h3 class="glass-card-title">🎯 Daily Vibe Check</h3>
+        </div>
+        <div class="vibe-emoji" id="vibe-emoji">😐</div>
+        <div class="vibe-slider-container">
+            <input type="range" class="vibe-slider" id="vibe-slider" min="1" max="10" value="5">
+            <div class="vibe-labels">
+                <span>Struggling</span>
+                <span>Thriving</span>
+            </div>
+        </div>
+        <button class="btn btn-primary btn-sm" id="submit-vibe" style="width:100%; margin-top:12px;">
+            Log My Vibe
+        </button>
+        <p style="text-align:center; margin-top:8px; font-size:0.78rem; color:var(--text-muted);" id="last-vibe">
+            No mood logged today
+        </p>
+    </div>
+</div>
+
+<!-- Stress Forecast -->
+<div class="glass-card animate-in animate-delay-3" style="margin-top: 24px;" id="forecast-card">
+    <div class="glass-card-header">
+        <h3 class="glass-card-title">🔮 Pressure Forecast</h3>
+        <span class="text-muted">Upcoming stress peaks</span>
+    </div>
+    <div id="forecast-list">
+        <!-- Forecast items populated by JS -->
+    </div>
+    <div class="empty-state" id="forecast-empty" style="display:none;">
+        <div class="empty-state-icon">🌤️</div>
+        <p class="empty-state-text">No upcoming deadlines. Your semester looks clear!</p>
+    </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

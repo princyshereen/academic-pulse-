@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Pulse AI — {% block title %}Mental Health Support{% endblock %}</title>
+    <meta name="description" content="AI-Enabled Mental Health Support Platform for Students. Predict stress, breathe before you break.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}" id="app-body">
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <div class="pulse-dot"></div>
+            </div>
+            <span class="brand-text">Academic Pulse</span>
+        </div>
+
+        <ul class="nav-links">
+            <li>
+                <a href="/intake" class="nav-link {% if active_page == 'intake' %}active{% endif %}" id="nav-intake">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                    <span>Intake</span>
+                </a>
+            </li>
+            <li>
+                <a href="/dashboard" class="nav-link {% if active_page == 'dashboard' %}active{% endif %}" id="nav-dashboard">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" rx="1"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1"/>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="/sanctuary" class="nav-link {% if active_page == 'sanctuary' %}active{% endif %}" id="nav-sanctuary">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                    <span>Sanctuary</span>
+                </a>
+            </li>
+            <li>
+                <a href="/forge" class="nav-link {% if active_page == 'forge' %}active{% endif %}" id="nav-forge">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                    <span>The Forge</span>
+                </a>
+            </li>
+        </ul>
+
+        <!-- Ghost Mode Counter -->
+        <div class="ghost-counter" id="ghost-counter">
+            <div class="ghost-dots">
+                <span class="ghost-dot"></span>
+                <span class="ghost-dot"></span>
+                <span class="ghost-dot"></span>
+            </div>
+            <span class="ghost-text" id="ghost-text">Loading...</span>
+        </div>
+
+        <!-- Crisis Footer -->
+        <div class="sidebar-footer">
+            <div class="crisis-line">
+                <span>🆘 Crisis? Call <strong>988</strong></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Header -->
+    <header class="mobile-header" id="mobile-header">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+        <span class="mobile-brand">Academic Pulse</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Sanctuary Mode Overlay -->
+    <div class="sanctuary-overlay" id="sanctuary-overlay"></div>
+
+    <!-- Breathing Orb (global, shown in sanctuary mode) -->
+    <div class="breathing-orb-container" id="breathing-orb-container" style="display:none;">
+        <div class="breathing-orb" id="breathing-orb">
+            <span class="breathe-text">Breathe</span>
+        </div>
+        <button class="orb-dismiss" id="orb-dismiss">✕</button>
+    </div>
+
+    <script>
+        // ─── Ghost Mode Counter ─────────────────────────────────
+        async function updateGhostCount() {
+            try {
+                const res = await fetch('/api/ghost-count');
+                const data = await res.json();
+                document.getElementById('ghost-text').textContent = data.message;
+            } catch (e) {
+                document.getElementById('ghost-text').textContent = 'Students online nearby';
+            }
+        }
+        updateGhostCount();
+        setInterval(updateGhostCount, 30000);
+
+        // ─── Mobile Menu Toggle ─────────────────────────────────
+        const menuToggle = document.getElementById('menu-toggle');
+        const sidebar = document.getElementById('sidebar');
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('open');
+                menuToggle.classList.toggle('active');
+            });
+        }
+
+        // ─── Sanctuary Mode ─────────────────────────────────────
+        function activateSanctuaryMode() {
+            document.body.classList.add('sanctuary-mode');
+            document.getElementById('sanctuary-overlay').classList.add('active');
+            document.getElementById('breathing-orb-container').style.display = 'flex';
+        }
+
+        function deactivateSanctuaryMode() {
+            document.body.classList.remove('sanctuary-mode');
+            document.getElementById('sanctuary-overlay').classList.remove('active');
+            document.getElementById('breathing-orb-container').style.display = 'none';
+        }
+
+        document.getElementById('orb-dismiss')?.addEventListener('click', deactivateSanctuaryMode);
+
+        // Check pulse score for auto sanctuary mode
+        async function checkSanctuaryTrigger() {
+            try {
+                const res = await fetch('/api/pulse-score');
+                const data = await res.json();
+                if (data.sanctuary_mode) {
+                    activateSanctuaryMode();
+                }
+            } catch (e) {}
+        }
+        checkSanctuaryTrigger();
+    </script>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

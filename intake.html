@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Intelligent Intake{% endblock %}
+{% block body_class %}page-intake{% endblock %}
+
+{% block content %}
+<div class="page-header animate-in">
+    <p class="subtitle">Step 1 — Build Your Academic Profile</p>
+    <h1>Intelligent Intake</h1>
+    <p>Add your deadlines, exams, and assignments. We'll map your semester stress and prepare proactive support before
+        pressure peaks hit.</p>
+</div>
+
+<div class="grid-2">
+    <!-- Add Task Form -->
+    <div class="glass-card animate-in animate-delay-1" id="add-task-card">
+        <div class="glass-card-header">
+            <h3 class="glass-card-title">📝 Add Academic Task</h3>
+        </div>
+        <form id="task-form">
+            <div class="form-group">
+                <label class="form-label" for="task-name">Task Name</label>
+                <input type="text" class="form-input" id="task-name" placeholder="e.g., Research Paper on AI Ethics"
+                    required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="task-type">Type</label>
+                    <select class="form-select" id="task-type" required>
+                        <option value="assignment">📄 Assignment</option>
+                        <option value="exam">📝 Exam</option>
+                        <option value="project">🔧 Project</option>
+                        <option value="quiz">❓ Quiz</option>
+                        <option value="presentation">🎤 Presentation</option>
+                        <option value="lab">🔬 Lab Work</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="task-weight">Grade Weight (%)</label>
+                    <input type="number" class="form-input" id="task-weight" min="1" max="100" placeholder="e.g., 30"
+                        required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="task-due">Due Date</label>
+                <input type="date" class="form-input" id="task-due" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="task-desc">Description (optional)</label>
+                <textarea class="form-textarea" id="task-desc" placeholder="Any details about this task..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" id="submit-task">
+                ✨ Add to Academic Profile
+            </button>
+        </form>
+    </div>
+
+    <!-- Task List -->
+    <div class="glass-card animate-in animate-delay-2" id="task-list-card">
+        <div class="glass-card-header">
+            <h3 class="glass-card-title">📋 Your Academic Tasks</h3>
+            <span class="text-muted" id="task-count">0 tasks</span>
+        </div>
+        <ul class="task-list" id="task-list">
+            <!-- Tasks populated by JS -->
+        </ul>
+        <div class="empty-state" id="task-empty">
+            <div class="empty-state-icon">📚</div>
+            <p class="empty-state-text">No tasks yet. Add your deadlines, exams, and assignments to build your academic
+                stress profile.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Stress Heatmap -->
+<div class="glass-card animate-in animate-delay-3" style="margin-top: 24px;" id="heatmap-card">
+    <div class="glass-card-header">
+        <h3 class="glass-card-title">🗓️ Semester Stress Forecast</h3>
+        <span class="text-muted">Color-coded by predicted stress intensity</span>
+    </div>
+    <div class="heatmap-container">
+        <div class="heatmap-grid" id="heatmap-grid">
+            <!-- Heatmap cells populated by JS -->
+        </div>
+    </div>
+    <div class="heatmap-legend">
+        <span>Less</span>
+        <div class="legend-block" style="background: var(--bg-elevated);"></div>
+        <div class="legend-block" style="background: rgba(78, 205, 196, 0.25);"></div>
+        <div class="legend-block" style="background: rgba(149, 225, 211, 0.35);"></div>
+        <div class="legend-block" style="background: rgba(246, 213, 92, 0.4);"></div>
+        <div class="legend-block" style="background: rgba(240, 165, 0, 0.5);"></div>
+        <div class="legend-block" style="background: rgba(237, 85, 59, 0.55);"></div>
+        <span>More</span>
+    </div>
+    <div class="empty-state" id="heatmap-empty" style="display:none;">
+        <div class="empty-state-icon">🗺️</div>
+        <p class="empty-state-text">Add tasks to see your semester stress map.</p>
+    </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/intake.js') }}"></script>
+{% endblock %}
